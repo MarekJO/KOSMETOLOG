@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kosmetologie Tomáš</title>
+    <style>
+        /* Reset a základní styl */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fdf7f2;
+            color: #333;
+        }
+
+        header {
+            background-color: #f9c5d1;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #333;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: url('https://images.unsplash.com/photo-1588776814546-d3c9435e7b24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTMyOXwwfDF8c2VhcmNofDF8fGJlYXV0eSUyMGZhc2glMjBjYXJlfGVufDB8fHx8MTY5MDk5ODk3Mw&ixlib=rb-4.0.3&q=80&w=1200') no-repeat center center/cover;
+            color: #fff;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 50px 20px;
+            gap: 30px;
+        }
+
+        .service {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            flex: 1 1 250px;
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service:hover {
+            transform: translateY(-5px);
+        }
+
+        .service h3 {
+            margin-bottom: 15px;
+            color: #f9c5d1;
+        }
+
+        .service p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-top: 15px;
+            background-color: #f9c5d1;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e49cb5;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #f9c5d1;
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+            margin-top: 40px;
+        }
+
+        /* Modal styl */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            text-align: left;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .modal-content button {
+            width: 100%;
+            background-color: #f9c5d1;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .modal-content button:hover {
+            background-color: #e49cb5;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .services {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tomáš – Kosmetologické služby</h1>
+    <nav>
+        <a href="#services">Služby</a>
+        <a href="#contact">Kontakt</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Vítejte u Tomáše</h2>
+    <p>Profesionální kosmetické služby pro vaši krásu a relaxaci.</p>
+</section>
+
+<section id="services" class="services">
+    <div class="service">
+        <h3>Ošetření pleti</h3>
+        <p>Hloubkové čištění, masky a regenerace pleti.</p>
+        <p><strong>Cena:</strong> 500 Kč / 60 min</p>
+    </div>
+    <div class="service">
+        <h3>Manikúra</h3>
+        <p>Péče o nehty, lakování a úprava tvaru.</p>
+        <p><strong>Cena:</strong> 350 Kč / 45 min</p>
+    </div>
+    <div class="service">
+        <h3>Pedikúra</h3>
+        <p>Péče o nohy a nehty, odstranění ztvrdlé kůže.</p>
+        <p><strong>Cena:</strong> 400 Kč / 60 min</p>
+    </div>
+    <div class="service">
+        <h3>Masáže & Relaxace</h3>
+        <p>Uvolňující masáže pro tělo i mysl.</p>
+        <p><strong>Cena:</strong> 600 Kč / 60 min</p>
+    </div>
+    <div class="service">
+        <h3>Depilace</h3>
+        <p>Odstranění chloupků voskem nebo cukrovou pastou.</p>
+        <p><strong>Cena:</strong> od 200 Kč</p>
+    </div>
+</section>
+
+<section id="contact" style="text-align:center; padding:50px 20px;">
+    <h2>Kontaktujte mě</h2>
+    <p>Email: tomas.kosmetolog@email.cz</p>
+    <p>Telefon: +420 123 456 789</p>
+    <button class="btn" id="openModal">Objednat</button>
+</section>
+
+<!-- Modal formulář -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>Objednávka služby</h2>
+        <form action="mailto:tomas.kosmetolog@email.cz" method="post" enctype="text/plain">
+            <input type="text" name="Jméno" placeholder="Vaše jméno" required>
+            <input type="email" name="Email" placeholder="Váš e-mail" required>
+            <textarea name="Služba" rows="4" placeholder="Vyberte službu nebo napište zprávu" required></textarea>
+            <button type="submit">Odeslat</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Tomáš – Kosmetologické služby
+</footer>
+
+<script>
+    // Otevření a zavření modalu
+    const modal = document.getElementById("modal");
+    const openModal = document.getElementById("openModal");
+    const closeModal = document.getElementById("closeModal");
+
+    openModal.onclick = () => modal.style.display = "block";
+    closeModal.onclick = () => modal.style.display = "none";
+    window.onclick = (e) => { if(e.target == modal) modal.style.display = "none"; }
+</script>
+
+</body>
+</html>
